@@ -1,0 +1,96 @@
+-- PIXEL QUEST - CARGA DE CONTEUDO DA FLORESTA DA SEQUENCIA
+-- Gerado a partir do arquivo Markdown colado fornecido pelo usuario.
+-- Idempotente para aulas/questoes/exercicios/missao por ordem.
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 1;
+START TRANSACTION;
+
+-- Garante suporte a entrada de teste para input().
+ALTER TABLE exercicios ADD COLUMN IF NOT EXISTS entrada_teste TEXT NULL AFTER saida_esperada;
+ALTER TABLE missoes ADD COLUMN IF NOT EXISTS entrada_teste TEXT NULL AFTER saida_esperada;
+
+-- AULA 5
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada) VALUES (1, 'Identificando e corrigindo erros em algoritmos', 'Aprenda a reconhecer tipos de erro em algoritmos e a usar o teste de mesa para encontrá-los.', 'OBJETIVO DA AULA
+Ao final desta aula você será capaz de reconhecer diferentes tipos de erro em um algoritmo, acompanhar a execução no papel e corrigir o problema.
+
+INTRODUÇÃO
+Uma ponte da floresta desabou, e o Guardião deixou um bilhete: "Alguém seguiu as instruções ao pé da letra, e mesmo assim deu errado." Quando um algoritmo falha, o primeiro passo não é culpar a máquina: é investigar as instruções. Hoje você vira detetive.
+
+TIPOS COMUNS DE ERRO
+1. Erro de ordem: os passos estão certos, mas fora de lugar.
+   Exemplo: "Asse o bolo. Misture a massa." (assou antes de misturar)
+
+2. Passo faltando: uma etapa necessária foi esquecida.
+   Exemplo: "Coloque o macarrão na água. Escorra. Sirva." (faltou esperar cozinhar)
+
+3. Erro de lógica ou de cálculo: os passos existem, mas fazem a conta errada.
+   Exemplo: para calcular a média de duas notas, "divida a primeira nota por 2 e some a segunda" não dá a média.
+
+4. Instrução ambígua: o passo permite mais de uma interpretação.
+   Exemplo: "Coloque bastante sal." Quanto é bastante?
+
+COMO ENCONTRAR O ERRO: O TESTE DE MESA
+Escolha valores de exemplo e execute o algoritmo no papel, passo a passo, anotando o que muda.
+
+Algoritmo: calcular a média de duas notas.
+1. Receba a nota 1.
+2. Receba a nota 2.
+3. Divida a nota 2 por 2.
+4. Some a nota 1 ao resultado.
+5. Mostre o resultado.
+
+Teste com nota 1 = 8 e nota 2 = 6:
+Passo 3: 6 ÷ 2 = 3
+Passo 4: 8 + 3 = 11
+Resultado mostrado: 11. Mas a média de 8 e 6 é 7!
+
+O erro está nos passos 3 e 4: o correto seria somar as duas notas primeiro (8 + 6 = 14) e só depois dividir por 2 (14 ÷ 2 = 7).
+
+Algoritmo corrigido:
+1. Receba a nota 1.
+2. Receba a nota 2.
+3. Some a nota 1 com a nota 2.
+4. Divida a soma por 2.
+5. Mostre o resultado.
+
+ESTRATÉGIA PARA CORRIGIR
+1. Execute o algoritmo com um exemplo simples.
+2. Compare o resultado obtido com o esperado.
+3. Descubra em qual passo o valor deixou de ser o que deveria.
+4. Corrija e teste de novo, com outro exemplo.
+
+Cuidado: um algoritmo pode funcionar para um exemplo e falhar em outro. Por isso programadores testam mais de uma vez.', 5, 1) ON DUPLICATE KEY UPDATE titulo=VALUES(titulo), resumo=VALUES(resumo), conteudo=VALUES(conteudo), publicada=VALUES(publicada);
+
+-- AULA 6
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada) VALUES (1, 'Conhecendo as linguagens de programação e o Python', 'Entenda por que existem linguagens de programação, o papel do interpretador e por que o Python é uma ótima escolha para começar.', 'OBJETIVO DA AULA
+Ao final desta aula você será capaz de explicar por que existem linguagens de programação, o que faz um interpretador e quais são as principais características do Python.
+
+INTRODUÇÃO
+No centro da floresta fica a Clareira dos Idiomas. Lá, viajantes de vários reinos tentam falar com a mesma máquina antiga, mas ela só responde a quem usa a língua certa. Com os computadores é igual: para ser obedecido, você precisa falar a língua que ele consegue entender.
+
+POR QUE PRECISAMOS DE UMA LINGUAGEM?
+No início, os algoritmos eram escritos em português, como você viu. Isso funciona para pessoas, mas o computador não entende português, porque nossa língua tem ambiguidades, gírias e dupla interpretação.
+
+Por dentro, o computador só entende sinais elétricos, representados por 0 e 1. Escrever tudo em 0 e 1 é possível, mas muito difícil e cheio de erros.
+
+Para facilitar, foram criadas as linguagens de programação: formas de escrever instruções com regras bem definidas, próximas da linguagem humana, que depois são traduzidas para algo que o computador executa.
+
+Há muitas linguagens: Python, JavaScript, Java, C, PHP, entre outras. Cada uma tem seu ponto forte. Todas servem para dar instruções ao computador.
+
+COMO O COMPUTADOR ENTENDE O QUE VOCÊ ESCREVEU?
+Existe um programa tradutor no meio do caminho. No caso do Python, ele se chama interpretador. Ele lê seu código, de cima para baixo, e transforma cada instrução em algo que o computador consegue executar.
+
+O caminho completo:
+Você escreve o código -> o interpretador traduz -> o computador executa -> o resultado aparece
+
+Se o interpretador encontrar algo que não entende, ele para e mostra uma mensagem de erro. Em vez de ficar com medo dela, leia: ela costuma dizer em qual linha está o problema.
+
+CONHECENDO O PYTHON
+O Python foi criado por Guido van Rossum e lançado em 1991. Hoje é uma das linguagens mais usadas do mundo, em áreas como:
+- sites e sistemas;
+- análise de dados;
+- inteligência artificial;
+- automação de tarefas;
+- jogos e simulações.
+
+Por que o Python é bom para quem está começando?
