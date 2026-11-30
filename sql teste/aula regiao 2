@@ -1,0 +1,96 @@
+-- PIXEL QUEST - REGIAO 2: VALE DAS DECISOES
+-- Conteudo criado do zero: 8 aulas, 40 questoes, 16 exercicios e 1 missao.
+-- A regiao 2 existente no banco era 'Vale das Variaveis'; este script a transforma na regiao de decisoes.
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+START TRANSACTION;
+
+ALTER TABLE exercicios ADD COLUMN IF NOT EXISTS entrada_teste TEXT NULL AFTER saida_esperada;
+ALTER TABLE missoes ADD COLUMN IF NOT EXISTS entrada_teste TEXT NULL AFTER saida_esperada;
+
+-- LIMPEZA APENAS DA REGIAO 2 (conteudo antigo e progresso ligado a ele)
+DELETE FROM progresso_questoes WHERE questao_id IN (SELECT id FROM questoes WHERE aula_id IN (SELECT id FROM aulas WHERE regiao_id = 2));
+DELETE FROM tentativas_questoes WHERE questao_id IN (SELECT id FROM questoes WHERE aula_id IN (SELECT id FROM aulas WHERE regiao_id = 2));
+DELETE FROM questoes WHERE aula_id IN (SELECT id FROM aulas WHERE regiao_id = 2);
+DELETE FROM progresso WHERE regiao_id = 2 OR missao_id = (SELECT id FROM missoes WHERE regiao_id = 2 LIMIT 1) OR exercicio_id IN (SELECT e.id FROM exercicios e JOIN aulas a ON a.id = e.aula_id WHERE a.regiao_id = 2);
+DELETE FROM exercicios WHERE aula_id IN (SELECT id FROM aulas WHERE regiao_id = 2);
+DELETE FROM missoes WHERE regiao_id = 2;
+
+UPDATE regioes SET nome = 'Vale das Decisões', descricao = 'Aprenda comparacoes, condicoes, if, else, elif e operadores logicos para tomar decisoes em programas.', ordem = 2, ativa = 1 WHERE id = 2;
+
+-- AULA 01
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada) VALUES (
+2, '01 — O que são decisões na programação?', 'Entenda por que programas precisam escolher caminhos diferentes e como uma condição orienta uma decisão.', 'OBJETIVO DA AULA
+Ao final desta aula, você será capaz de identificar situações em que um programa precisa tomar decisões e reconhecer uma condição como uma regra que pode ser verdadeira ou falsa.
+
+A IDEIA DE DECIDIR
+Um programa não precisa executar sempre as mesmas ações. Dependendo dos dados recebidos, ele pode seguir caminhos diferentes. Uma decisão acontece quando o programa verifica uma condição e, com base no resultado, decide se uma ação deve acontecer.
+
+Exemplo do Vale:
+Se a ponte estiver aberta, atravesse.
+Se a ponte não estiver aberta, permaneça no caminho seguro.
+
+A condição é "a ponte está aberta?". Ela precisa ser avaliada para que o programa saiba qual caminho seguir.
+
+VERDADEIRO OU FALSO
+Condições produzem um resultado lógico: verdadeiro ou falso. Esse resultado é o que permite que uma estrutura de decisão escolha um caminho.
+
+Exemplo em Python:
+idade = 20
+print(idade >= 18)
+
+O resultado é True porque 20 é maior ou igual a 18.
+
+DECISÃO NÃO É A MESMA COISA QUE REPETIÇÃO
+Uma decisão escolhe entre caminhos. Uma repetição faz uma instrução acontecer várias vezes. Neste momento, concentre-se em reconhecer quando o problema pede uma escolha.
+
+COMO PENSAR ANTES DO CÓDIGO
+1. Descubra qual informação será analisada.
+2. Transforme a regra em uma condição.
+3. Pergunte: em que situação a ação deve acontecer?
+4. Só então escreva o código.
+
+RESUMO
+Uma decisão depende de uma condição. A condição pode ser verdadeira ou falsa, e o programa usa esse resultado para escolher o comportamento adequado.', 1, 1
+)
+ON DUPLICATE KEY UPDATE titulo=VALUES(titulo), resumo=VALUES(resumo), conteudo=VALUES(conteudo), publicada=1;
+
+-- AULA 02
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada) VALUES (
+2, '02 — Conhecendo os operadores de comparação', 'Aprenda a comparar valores usando ==, !=, >, <, >= e <= e interprete o resultado dessas comparações.', 'OBJETIVO DA AULA
+Aprender a comparar valores e prever o resultado de expressões de comparação.
+
+OPERADORES DE COMPARAÇÃO
+== significa "é igual a".
+!= significa "é diferente de".
+> significa "é maior que".
+< significa "é menor que".
+>= significa "é maior ou igual a".
+<= significa "é menor ou igual a".
+
+Exemplos:
+8 == 8  → True
+8 != 8  → False
+10 > 7  → True
+3 < 1   → False
+5 >= 5  → True
+4 <= 2  → False
+
+O CUIDADO COM = E ==
+O símbolo = é usado para atribuir um valor a uma variável. Já == compara dois valores.
+
+idade = 18
+idade == 18
+
+Na primeira linha, 18 é colocado na variável. Na segunda, perguntamos se o valor é igual a 18.
+
+COMPARANDO TEXTOS
+Também podemos comparar textos.
+
+nome = "Lia"
+print(nome == "Lia")
+
+O resultado é True.
+
+LEIA A EXPRESSÃO INTEIRA
+Em uma comparação, não olhe apenas para os números. Observe o operador e pergunte exatamente o que ele está verificando.
