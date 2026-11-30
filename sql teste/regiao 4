@@ -1,0 +1,96 @@
+-- Pixel Quest — Região 4: Cavernas da Repetição
+-- Conteúdo completo: 8 aulas, 40 questões, 16 exercícios e 1 missão.
+-- Compatível com a coluna entrada_teste adicionada em exercicios e missoes.
+
+START TRANSACTION;
+
+UPDATE regioes
+SET nome = 'Cavernas da Repetição',
+    descricao = 'Região dedicada às repetições condicionais, ao while, às condições de parada, break, continue e à escolha entre for e while.',
+    ordem = 4,
+    ativa = 1
+WHERE id = 4;
+
+INSERT INTO regioes (id, nome, descricao, ordem, ativa)
+VALUES (4, 'Cavernas da Repetição', 'Região dedicada às repetições condicionais, ao while, às condições de parada, break, continue e à escolha entre for e while.', 4, 1)
+ON DUPLICATE KEY UPDATE
+nome = VALUES(nome),
+descricao = VALUES(descricao),
+ordem = VALUES(ordem),
+ativa = VALUES(ativa);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Conhecendo repetições condicionais', 'Entenda por que algumas repetições precisam continuar enquanto uma condição for verdadeira e conheça a ideia de repetição condicional.', 'Nesta aula, você vai conhecer as repetições condicionais. Diferentemente de uma repetição com quantidade previamente definida, uma repetição condicional continua enquanto uma condição for verdadeira. Essa ideia prepara você para trabalhar com o laço while.', 1, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Aprendendo o while', 'Aprenda a estrutura básica do laço while e como uma condição controla suas repetições.', 'O while executa um bloco de código enquanto sua condição for verdadeira. A condição é verificada antes de cada repetição. Por isso, é importante que o programa tenha uma forma de alterar os valores envolvidos na condição quando isso for necessário.', 2, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Entendendo as condições de parada', 'Aprenda a identificar e construir condições que fazem uma repetição terminar no momento correto.', 'Uma repetição precisa ter uma condição de parada clara. Ao analisar um while, observe qual condição mantém o laço funcionando e o que fará essa condição deixar de ser verdadeira.', 3, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Atualizando variáveis dentro de repetições', 'Use variáveis dentro do while e atualize seus valores para controlar o andamento da repetição.', 'Variáveis podem controlar quantas vezes um while será executado. Atualizar a variável dentro do laço permite que a condição mude ao longo das repetições.', 4, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Identificando e evitando loops infinitos', 'Aprenda a reconhecer situações em que um while nunca alcança sua condição de parada.', 'Um loop infinito acontece quando a condição de um while permanece verdadeira indefinidamente. Para evitar isso, verifique se existe uma mudança dentro do laço capaz de levar a condição até o momento de parada.', 5, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Conhecendo break e continue', 'Aprenda a interromper uma repetição com break e a pular para a próxima repetição com continue.', 'O break encerra imediatamente o laço. O continue interrompe apenas a repetição atual e faz o programa seguir para a próxima verificação do laço. Use esses comandos com cuidado para manter o comportamento do programa compreensível.', 6, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Diferenças entre for e while', 'Compare for e while e escolha a estrutura adequada para diferentes situações.', 'O for é especialmente útil quando trabalhamos com uma sequência ou com uma quantidade de repetições conhecida. O while é útil quando a repetição depende de uma condição que pode mudar durante a execução.', 7, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO aulas (regiao_id, titulo, resumo, conteudo, ordem, publicada)
+VALUES (4, 'Resolvendo problemas com o while', 'Combine condições, variáveis, while, break e continue para resolver problemas de repetição.', 'Nesta aula, você vai aplicar os conhecimentos da região para analisar problemas que exigem repetição condicional, controle de variáveis e decisões sobre quando continuar ou interromper o laço.', 8, 1)
+ON DUPLICATE KEY UPDATE
+titulo = VALUES(titulo),
+resumo = VALUES(resumo),
+conteudo = VALUES(conteudo),
+publicada = VALUES(publicada);
+
+INSERT INTO questoes (aula_id, enunciado, alternativa_a, alternativa_b, alternativa_c, alternativa_d, resposta_correta, explicacao, ordem, ativa)
+SELECT id, 'O que caracteriza uma repetição condicional?', 'Ela continua enquanto uma condição for verdadeira.', 'Ela sempre executa exatamente duas vezes.', 'Ela só pode ser usada com textos.', 'Ela nunca precisa de uma condição.', 'A', 'A alternativa correta descreve diretamente o comportamento estudado nesta aula.', 1, 1
+FROM aulas
+WHERE regiao_id = 4 AND ordem = 1
+ON DUPLICATE KEY UPDATE
+enunciado = VALUES(enunciado),
+alternativa_a = VALUES(alternativa_a),
+alternativa_b = VALUES(alternativa_b),
+alternativa_c = VALUES(alternativa_c),
+alternativa_d = VALUES(alternativa_d),
+resposta_correta = VALUES(resposta_correta),
